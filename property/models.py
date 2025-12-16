@@ -1,13 +1,7 @@
 import uuid
-
-
 from django.conf import settings
 from django.db import models
-
-
 from useraccount.models import User
-
-
 
 
 class Property(models.Model):
