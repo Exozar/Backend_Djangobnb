@@ -6,10 +6,6 @@ from django.db import models
 
 
 from useraccount.models import User
-
-
-
-
 class Property(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False, serialize=True)
     title = models.CharField(max_length=255)
