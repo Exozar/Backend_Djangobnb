@@ -35,6 +35,15 @@ SITE_ID = 1
 WEBSITE_URL = 'http://localhost:8000'
 
 
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels.layers.InMemoryChannelLayer'
+    }
+}
+
+
+
+
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
@@ -42,7 +51,7 @@ SIMPLE_JWT = {
     "BLACKLIST_AFTER_ROTATION": False,
     "UPDATE_LAST_LOGIN": True,
     "SIGNING_KEY": "acomplexkey",
-    "ALGORITHM": "HS512",
+    "ALOGRIGTHM": "HS512",
 }
 
 
@@ -92,6 +101,7 @@ REST_AUTH = {
 
 
 INSTALLED_APPS = [
+    'daphne',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -156,8 +166,7 @@ TEMPLATES = [
 
 
 WSGI_APPLICATION = 'djangobnb_backend.wsgi.application'
-
-
+ASGI_APPLICATION = 'djangobnb_backend.asgi.application'
 
 
 # Database
